@@ -1,0 +1,65 @@
+{
+  "id": "/app/",
+  "name": "TRADING YANG 7 PRO",
+  "short_name": "TRADING YANG",
+  "description": "Учебный аналитический терминал: графики, индикаторы, сканер рынка, демо-торговля.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
+  "categories": [
+    "finance",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Сканер рынка",
+      "short_name": "Сканер",
+      "description": "Обход всего рынка и поиск сигналов",
+      "url": "/app/#scanner",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Анализ графика",
+      "short_name": "Анализ",
+      "description": "Свечи, индикаторы и прогноз",
+      "url": "/app/#analysis",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

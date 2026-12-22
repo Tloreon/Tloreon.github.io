@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="TRADING YANG 7 PRO — учебный аналитический терминал">
+    <title>TRADING YANG 7 PRO</title>
+
+    <link rel="manifest" href="/app/manifest.webmanifest">
+    <link rel="icon" href="/assets/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+    <link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+
+<div id="splash">
+    <canvas id="splashCanvas"></canvas>
+    <div class="splash-brand">
+        <div class="brand-logo">TY</div>
+        <div>
+            <div class="brand-name">TRADING YANG</div>
+            <div class="brand-version">7 PRO · WEB</div>
+        </div>
+    </div>
+    <div class="splash-bottom">
+        <div class="splash-loading-line"><div class="splash-loading-progress"></div></div>
+        <div class="splash-caption">MARKET ANALYTICS</div>
+    </div>
+</div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-logo">TY</div>
+        <div class="brand-text">
+            <div class="brand-name">TRADING YANG</div>
+            <div class="brand-version">7 PRO</div>
+        </div>
+    </div>
+
+    <div class="topbar-actions">
+        <a class="tv-round" href="https://www.tradingview.com/" target="_blank" rel="noopener" aria-label="TradingView" title="TradingView">TV</a>
+        <button id="voiceQuickButton" class="top-icon-button" onclick="showPage('voice')" aria-label="Озвучка">♪</button>
+        <button id="profileButton" class="top-icon-button" onclick="showPage('profile')" aria-label="Профиль">♙</button>
+        <button id="menuButton" class="menu-button" aria-label="Меню">⋮</button>
+    </div>
+</header>
+
+<aside id="sidebar" class="sidebar">
+    <button onclick="showPage('home')">⌂ Главная</button>
+    <button onclick="showPage('scanner')">◎ Сканер рынка</button>
+    <button onclick="showPage('analysis')">◔ Анализ графика</button>
+    <button onclick="showPage('market')">▥ Рынок</button>
+    <button onclick="showPage('learning')">◈ Обучение</button>
+    <button onclick="showPage('training')">↗ Тренировка</button>
+    <button onclick="showPage('voice')">♪ Озвучка</button>
+    <button onclick="showPage('news')">▧ Новости</button>
+    <button onclick="showPage('profile')">♙ Профиль</button>
+    <button onclick="showPage('settings')">⚙ Настройки</button>
+    <button onclick="window.location.href='/'">← На сайт</button>
+</aside>
+
+<main class="main-content">
+
+<!-- ГЛАВНАЯ -->
+<section id="home" class="page active">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">TRADING YANG / TERMINAL</p>
+            <h1>Главная</h1>
+            <p class="muted">Сканер рынка, анализ графиков и учебный терминал</p>
+        </div>
+        <span class="demo-label">YANG MODE</span>
+    </div>
+
+    <div class="home-nav-grid">
+        <button class="home-nav-button" onclick="showPage('scanner')">
+            <span class="home-nav-icon">◎</span>
+            <strong>Сканер рынка</strong>
+            <small>Весь рынок за один клик</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('analysis')">
+            <span class="home-nav-icon">◔</span>
+            <strong>Анализ графика</strong>
+            <small>Прогноз направления</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('market')">
+            <span class="home-nav-icon">▥</span>
+            <strong>Рынок</strong>
+            <small>Котировки онлайн</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('library')">
+            <span class="home-nav-icon">▤</span>
+            <strong>Активы</strong>
+            <small>Каталог инструментов</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('learning')">
+            <span class="home-nav-icon">◈</span>
+            <strong>Обучение</strong>
+            <small>Туторы чтения графиков</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('training')">
+            <span class="home-nav-icon">↗</span>
+            <strong>Торговля</strong>
+            <small>Виртуальные операции</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('voice')">
+            <span class="home-nav-icon">♪</span>
+            <strong>Озвучка</strong>
+            <small>Выбор голоса</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('news')">
+            <span class="home-nav-icon">▧</span>
+            <strong>Новости</strong>
+            <small>Рыночная информация</small>
+        </button>
+
+        <button class="home-nav-button" onclick="showPage('settings')">
+            <span class="home-nav-icon">⚙</span>
+            <strong>Настройки</strong>
+            <small>Тема и установка</small>
+        </button>
+    </div>
+
+    <div class="balance-card">
+        <p class="muted">БАЛАНС</p>
+        <h2 id="demoBalance">$45,000.00</h2>
+        <div class="balance-bottom">
+            <span>Виртуальный счёт</span>
+            <span id="demoProfit">+$0.00 (0.00%)</span>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Последний прогноз</h2>
+        <button class="text-button" onclick="showPage('analysis')">Открыть анализ →</button>
+    </div>
+
+    <div id="homeLastForecast" class="info-card">
+        <h3>Прогноз ещё не запускался</h3>
+        <p>Открой раздел «Анализ графика» или запусти «Сканер рынка».</p>
+    </div>
+
+    <div class="section-heading">
+        <h2>Последние операции</h2>
+        <span class="muted">История</span>
+    </div>
+    <div id="recentOperations" class="empty-state">
+        <span>▤</span>
+        <strong>Пока нет операций</strong>
+        <small>Твои демо-операции появятся здесь</small>
+    </div>
+</section>
+
+<!-- СКАНЕР -->
+<section id="scanner" class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">MARKET SCANNER</p>
+            <h1>Сканер рынка</h1>
+            <p class="muted">Автоматический обход всех активов</p>
+        </div>
+        <span class="demo-label">ALL ASSETS</span>
+    </div>
+
+    <div class="info-card">
+        <h3>Параметры</h3>
+
+        <div class="form-grid">
+            <label>
+                Таймфрейм
+                <select id="scannerInterval">
+                    <option value="5m">5m</option>
+                    <option value="15m" selected>15m</option>
+                    <option value="1h">1h</option>
+                    <option value="4h">4h</option>
+                    <option value="1d">1d</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="button-row">
+            <button id="runScanButton" class="primary-action">Сканировать весь рынок</button>
+            <button id="announceScanButton">Озвучить топ</button>
+        </div>
+
+        <p class="muted" id="scanStatus">Нажми «Сканировать весь рынок».</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="muted">Всего</span>
+            <strong id="scanTotalCount">—</strong>
+            <small>активов</small>
+        </div>
+        <div class="stat-card">
+            <span class="muted">Бычьих</span>
+            <strong id="scanBullCount" class="positive">—</strong>
+            <small>BULLISH</small>
+        </div>
+        <div class="stat-card">
+            <span class="muted">Медвежьих</span>
+            <strong id="scanBearCount" class="negative">—</strong>
+            <small>BEARISH</small>
+        </div>
+        <div class="stat-card">
+            <span class="muted">Боковик</span>
+            <strong id="scanNeutralCount">—</strong>
+            <small>NEUTRAL</small>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Топ бычьих</h2>
+    </div>
+    <div id="scanBullishList" class="asset-list"></div>
+
+    <div class="section-heading">
+        <h2>Топ медвежьих</h2>
+    </div>
+    <div id="scanBearishList" class="asset-list"></div>
+
+    <div class="section-heading">
+        <h2>Все активы</h2>
+        <span class="muted" id="scanUpdatedAt">—</span>
+    </div>
+    <div id="scanAllList" class="asset-list"></div>
+</section>
+
+<!-- АНАЛИЗ -->
+<section id="analysis" class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">MARKET FORECAST ENGINE</p>
+            <h1>Анализ графика</h1>
+            <p class="muted">Свечи, индикаторы и прогноз</p>
+        </div>
+        <span class="demo-label">LIVE + SIM</span>
+    </div>
+
+    <div class="info-card">
+        <h3>Параметры</h3>
+
+        <div class="form-grid">
+            <label>
+                Инструмент
+                <select id="analysisSymbol"></select>
+            </label>
+
+            <label>
+                Таймфрейм
+                <select id="analysisInterval">
+                    <option value="5m">5m</option>
+                    <option value="15m" selected>15m</option>
+                    <option value="1h">1h</option>
+                    <option value="4h">4h</option>
+                    <option value="1d">1d</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="button-row">
+            <button id="runAnalysisButton" class="primary-action">Анализировать</button>
+            <button id="announceAnalysisButton">Озвучить</button>
+        </div>
+
+        <p class="muted" id="analysisStatus">Выбери инструмент и нажми «Анализировать».</p>
+    </div>
+
+    <div class="section-heading">
+        <h2>График</h2>
+        <span class="muted" id="analysisSource">Источник: —</span>
+    </div>
+
+    <div class="chart-toolbar">
+        <button id="chartZoomIn" class="mini-btn">＋</button>
+        <button id="chartZoomOut" class="mini-btn">－</button>
+        <button id="chartReset" class="mini-btn">СБРОС</button>
+        <span class="chart-hint">колесо / пинч — зум, перетаскивание — сдвиг</span>
+    </div>
+
+    <div class="chart-wrap">
+        <canvas id="chartCanvas"></canvas>
+    </div>
+
+    <div id="signalCard" class="signal-card neutral">
+        <div class="signal-top">
+            <div>
+                <span class="muted">СИГНАЛ</span>
+                <h2 id="signalTitle">НЕТ ДАННЫХ</h2>
+            </div>
+            <div class="signal-confidence">
+                <span class="muted">УВЕРЕННОСТЬ</span>
+                <strong id="signalConfidence">—</strong>
+            </div>
+        </div>
+
+        <p id="signalSummary" class="muted">Выбери инструмент.</p>
+
+        <div class="signal-metrics">
+            <div class="metric-box">
+                <span class="muted">Цена</span>
+                <strong id="signalPrice">—</strong>
+            </div>
+            <div class="metric-box">
+                <span class="muted">Цель</span>
+                <strong id="signalTarget">—</strong>
+            </div>
+            <div class="metric-box">
+                <span class="muted">Изменение</span>
+                <strong id="signalChange">—</strong>
+            </div>
+            <div class="metric-box">
+                <span class="muted">RSI</span>
+                <strong id="signalRsi">—</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Поддержка и сопротивление</h2>
+    </div>
+    <div class="stats-grid two-col">
+        <div class="stat-card">
+            <span class="muted">Поддержка</span>
+            <strong id="signalSupport">—</strong>
+        </div>
+        <div class="stat-card">
+            <span class="muted">Сопротивление</span>
+            <strong id="signalResistance">—</strong>
+        </div>
+        <div class="stat-card">
+            <span class="muted">EMA 9 / 21 / 50</span>
+            <strong id="signalEma">—</strong>
+        </div>
+        <div class="stat-card">
+            <span class="muted">ATR / MACD</span>
+            <strong id="signalMacd">—</strong>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Факторы</h2>
+    </div>
+    <div id="signalReasons" class="info-card">
+        <p class="muted">Факторы появятся после анализа.</p>
+    </div>
+</section>
+
+<!-- РЫНОК -->
+<section id="market" class="page">
+    <h1>Рынок</h1>
+    <p class="muted">Котировки онлайн и справочный курс</p>
+
+    <div class="chip-row">
+        <button class="chip" onclick="quickAnalyze('BTCUSDT')">BTCUSDT</button>
+        <button class="chip" onclick="quickAnalyze('ETHUSDT')">ETHUSDT</button>
+        <button class="chip" onclick="quickAnalyze('SOLUSDT')">SOLUSDT</button>
+        <button class="chip" onclick="quickAnalyze('SBER')">SBER</button>
+        <button class="chip" onclick="quickAnalyze('GAZP')">GAZP</button>
+    </div>
+
+    <div class="section-heading">
+        <h2>Котировки</h2>
+        <button class="text-button" onclick="loadMarketPrices()">Обновить</button>
+    </div>
+    <div id="marketList" class="asset-list"></div>
+
+    <div class="section-heading">
+        <h2>USD / RUB</h2>
+        <button class="text-button" onclick="loadUsdRub()">Обновить</button>
+    </div>
+    <div class="info-card">
+        <h3 id="usdRubValue">—</h3>
+        <p class="muted" id="usdRubMeta">Справочный курс</p>
+    </div>
+</section>
+
+<!-- АКТИВЫ -->
+<section id="library" class="page">
+    <h1>Активы</h1>
+    <p class="muted">Каталог инструментов</p>
+
+    <div class="section-heading"><h2>Криптовалюты</h2></div>
+    <div id="cryptoLibrary" class="asset-list"></div>
+
+    <div class="section-heading"><h2>Акции MOEX</h2></div>
+    <div id="moexLibrary" class="asset-list"></div>
+</section>
+
+<!-- ОБУЧЕНИЕ -->
+<section id="learning" class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">ACADEMY</p>
+            <h1>Обучение</h1>
+            <p class="muted">Туторы чтения графиков</p>
+        </div>
+        <span class="demo-label" id="learningProgressLabel">0 / 6</span>
+    </div>
+
+    <div class="lesson-card" data-lesson="basics">
+        <div class="lesson-head">
+            <h3>1. Как устроена свеча</h3>
+            <button class="mini-btn lesson-complete" onclick="completeLesson('basics')">Отметить</button>
+        </div>
+        <p>Свеча показывает Open, High, Low, Close. Тело — разница между открытием и закрытием. Тени — максимум и минимум.</p>
+    </div>
+
+    <div class="lesson-card" data-lesson="trend">
+        <div class="lesson-head">
+            <h3>2. Тренды</h3>
+            <button class="mini-btn lesson-complete" onclick="completeLesson('trend')">Отметить</button>
+        </div>
+        <p>Бычий тренд — повышающиеся максимумы и минимумы. Медвежий — наоборот. EMA 9/21/50 показывают направление.</p>
+    </div>
+
+    <div class="lesson-card" data-lesson="support">
+        <div class="lesson-head">
+            <h3>3. Поддержка и сопротивление</h3>
+            <button class="mini-btn lesson-complete" onclick="completeLesson('support')">Отметить</button>
+        </div>
+        <p>Поддержка — уровень, откуда цена отскакивала вверх. Сопротивление — откуда вниз. Пробой ускоряет движение.</p>
+    </div>
+
+    <div class="lesson-card" data-lesson="rsi">
+        <div class="lesson-head">
+            <h3>4. RSI</h3>
+            <button class="mini-btn lesson-complete" onclick="completeLesson('rsi')">Отметить</button>
+        </div>
+        <p>RSI от 0 до 100. Выше 70 — перекупленность, ниже 30 — перепроданность, 50 — нейтрально.</p>
+    </div>
+
+    <div class="lesson-card" data-lesson="macd">
+        <div class="lesson-head">
+            <h3>5. MACD</h3>
+            <button class="mini-btn lesson-complete" onclick="completeLesson('macd')">Отметить</button>
+        </div>
+        <p>MACD сравнивает быструю и медленную EMA. Гистограмма через ноль — смена импульса.</p>
+    </div>
+
+    <div class="lesson-card" data-lesson="risk">
+        <div class="lesson-head">
+            <h3>6. Риск</h3>
+            <button class="mini-btn lesson-complete" onclick="completeLesson('risk')">Отметить</button>
+        </div>
+        <p>Не вкладывай весь виртуальный баланс в одну сделку. Прогноз — вероятность, а не гарантия.</p>
+    </div>
+</section>
+
+<!-- ТРЕНИРОВКА -->
+<section id="training" class="page">
+    <h1>Торговля</h1>
+    <p class="muted">Учебный симулятор виртуальных операций</p>
+
+    <div class="balance-card">
+        <p class="muted">БАЛАНС</p>
+        <h2 id="trainingBalance">$45,000.00</h2>
+        <span>Все операции демонстрационные</span>
+    </div>
+
+    <div id="demoTradePanel"></div>
+</section>
+
+<!-- ОЗВУЧКА -->
+<section id="voice" class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">TTS SETTINGS</p>
+            <h1>Озвучка</h1>
+            <p class="muted">Выбор голоса и параметров</p>
+        </div>
+        <span class="demo-label">VOICE</span>
+    </div>
+
+    <div class="info-card">
+        <h3>Голос</h3>
+        <label>
+            Системный голос
+            <select id="voiceSelect"></select>
+        </label>
+
+        <div class="form-grid">
+            <label>
+                Скорость: <b id="voiceRateValue">1.0</b>
+                <input id="voiceRate" type="range" min="0.5" max="1.8" step="0.1" value="1.0">
+            </label>
+            <label>
+                Высота: <b id="voicePitchValue">1.0</b>
+                <input id="voicePitch" type="range" min="0.5" max="1.6" step="0.1" value="1.0">
+            </label>
+        </div>
+
+        <div class="button-row">
+            <button id="testVoiceButton">Проверить голос</button>
+            <button id="announceLastForecastButton">Озвучить прогноз</button>
+        </div>
+
+        <label class="toggle-row">
+            <input id="autoVoiceToggle" type="checkbox">
+            <span>Автоматически озвучивать прогноз</span>
+        </label>
+    </div>
+</section>
+
+<!-- НОВОСТИ -->
+<section id="news" class="page">
+    <h1>Новости</h1>
+    <p class="muted">RSS-ленты CoinDesk и Cointelegraph</p>
+
+    <div class="section-heading">
+        <h2>Лента</h2>
+        <button class="text-button" onclick="loadNews()">Обновить</button>
+    </div>
+
+    <div id="newsList" class="info-card">
+        <p class="muted">Нажми «Обновить».</p>
+    </div>
+</section>
+
+<!-- ПРОФИЛЬ -->
+<section id="profile" class="page">
+    <h1>Профиль</h1>
+    <p class="muted">Учебный профиль</p>
+
+    <div class="info-card">
+        <h3>Локальный пользователь</h3>
+        <p>Trading Yang 7 PRO · демо-счёт</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Баланс</h3>
+        <p id="profileBalance">—</p>
+        <p class="muted" id="profileOps">—</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Разработчик</h3>
+        <p>Разработчик: <strong>Tloreon</strong></p>
+        <p>Telegram: <a class="tg-link" href="https://t.me/Tloreon" target="_blank" rel="noopener">@Tloreon</a></p>
+    </div>
+</section>
+
+<!-- НАСТРОЙКИ -->
+<section id="settings" class="page">
+    <h1>Настройки</h1>
+    <p class="muted">Внешний вид и установка</p>
+
+    <div class="info-card">
+        <h3>Внешний вид</h3>
+        <button id="themeButton">Сменить тему</button>
+    </div>
+
+    <div class="info-card">
+        <h3>Установка приложения</h3>
+        <p>В Chrome: меню ⋮ → «Установить приложение».</p>
+        <button id="installPwaButton" class="primary-action">Установить приложение</button>
+    </div>
+
+    <div class="info-card">
+        <h3>О данных</h3>
+        <p>Демо-счёт, обучение и настройки хранятся локально в браузере. Реальные сделки не совершаются.</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Разработчик</h3>
+        <p>Разработчик: <strong>Tloreon</strong></p>
+        <p>Telegram: <a class="tg-link" href="https://t.me/Tloreon" target="_blank" rel="noopener">@Tloreon</a></p>
+    </div>
+</section>
+
+</main>
+
+<script src="/app/app.js"></script>
+</body>
+</html>
